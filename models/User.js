@@ -1,5 +1,6 @@
 import { model, Schema } from "mongoose";
 import { createHmac, randomBytes } from "crypto";
+import { createTokenForUser } from "../services/authentication.js";
 const userSchema = new Schema(
   {
     fullName: {
@@ -44,22 +45,26 @@ userSchema.pre("save", function (next) {
   user.password = hashedPassword;
   next;
 });
-userSchema.static("matchPassword", async function (email, password) {
-  const user = await this.findOne({ email });
-  if (!user) throw new Error("User not found");
+userSchema.static(
+  "matchPasswordAndGenerateToken",
+  async function (email, password) {
+    const user = await this.findOne({ email });
+    if (!user) throw new Error("User not found");
 
-  const salt = user.salt;
-  const hashedPassword = user.password;
+    const salt = user.salt;
+    const hashedPassword = user.password;
 
-  const userProvideHash = createHmac("sha256", salt)
-    .update(password)
-    .digest("hex");
+    const userProvideHash = createHmac("sha256", salt)
+      .update(password)
+      .digest("hex");
 
-  if (hashedPassword !== userProvideHash) {
-    throw new Error("Incorrect Password");
-  }
+    if (hashedPassword !== userProvideHash) {
+      throw new Error("Incorrect Password");
+    }
 
-  return user;
-});
+    const token = createTokenForUser(user);
+    return token;
+  },
+);
 
 export const User = model("User", userSchema);

@@ -23,3 +23,9 @@
     </ul>
   </div>
 </nav>
+
+<% if(locals.error) { %>
+<div class="alert theme-danger" role="alert">
+  <p><%= locals.error %></p>
+</div>
+<% } %>

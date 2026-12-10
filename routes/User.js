@@ -22,12 +22,14 @@ router.post("/api/user/signup", async (req, res) => {
 });
 
 router.post("/api/user/signin", async (req, res) => {
+  const { email, password } = req.body;
   try {
-    const { email, password } = req.body;
-    const user = await User.matchPassword(email, password);
-    res.redirect("/");
+    const token = await User.matchPasswordAndGenerateToken(email, password);
+    res.cookie("token", token).redirect("/");
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error!" });
+    return res.render("signin", {
+      error: "Incorrect Email or Password",
+    });
   }
 });
 
