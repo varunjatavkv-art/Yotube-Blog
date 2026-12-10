@@ -13,7 +13,6 @@ const userSchema = new Schema(
     },
     salt: {
       type: String,
-      required: true,
     },
     password: {
       type: String,
@@ -43,7 +42,7 @@ userSchema.pre("save", function (next) {
 
   user.salt = salt;
   user.password = hashedPassword;
-  next();
+  next;
 });
 
 export const User = model("User", userSchema);
