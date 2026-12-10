@@ -24,11 +24,8 @@ router.post("/api/user/signup", async (req, res) => {
 router.post("/api/user/signin", async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = User.findOne({ email });
-    if (!user) {
-      res.status(404).json({ message: "User not found" });
-    }
-    // const validPassword =
+    const user = await User.matchPassword(email, password);
+    res.redirect("/");
   } catch (error) {
     res.status(500).json({ message: "Internal Server Error!" });
   }
