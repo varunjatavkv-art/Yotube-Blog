@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
-
-const secret = "$uperMan@123";
+import { config } from "dotenv";
+config();
+const SECRET_KEY = process.env.SECRET_KEY;
 
 function createTokenForUser(user) {
   const payload = {
@@ -10,12 +11,12 @@ function createTokenForUser(user) {
     role: user.role,
   };
 
-  const token = jwt.sign(payload, secret);
+  const token = jwt.sign(payload, SECRET_KEY);
   return token;
 }
 
 function validateToken(token) {
-  const payload = jwt.verify(token, secret);
+  const payload = jwt.verify(token, SECRET_KEY);
   return payload;
 }
 
