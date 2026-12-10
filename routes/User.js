@@ -33,4 +33,8 @@ router.post("/api/user/signin", async (req, res) => {
   }
 });
 
+router.get("/api/user/logout", (req, res) => {
+  return res.clearCookie("token").redirect("/");
+});
+
 export { router as userRouter };
