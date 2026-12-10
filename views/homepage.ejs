@@ -7,6 +7,24 @@
 </head>
 <body>
 <%- include('./partials/navbar') %>
+
+<div class="container mt-4">
+<% if (Array.isArray(blogs) && blogs.length) { %>
+  <% blogs.forEach((blog) => { %>
+    <div class="card" style="width: 18rem;">
+      <img class="card-img-top" src="<%= blog.coverImageUrl %>" alt="<%= blog.title %>">
+      <div class="card-body">
+        <h5 class="card-title"><%= blog.title %></h5>
+        <p class="card-text"><%= blog.body %></p>
+      </div>
+    </div>
+  <% }) %>
+<% } else { %>
+  <p>No blogs yet.</p>
+<% } %>
+</div>
+
+
 </body>
 <%- include('./partials/scripts') %>
 </html>

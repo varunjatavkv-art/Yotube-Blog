@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('./partials/head') %>
+  <title>Blog</title>
+
+</head>
+<body>
+<%- include('./partials/navbar') %>
+<div class="container mt-4">
+  <form action="/api/blog/post" method="POST">
+  <div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" class="form-control" id="title" name="title" placeholder="Please Enter Title">
+  </div>
+  <div class="form-group">
+    <label for="body">Blog Content</label>
+    <textarea class="form-control" name="body" id="body" rows="3"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="coverImageUrl">Cover Image Url</label>
+    <!-- <input type="file" class="form-control-file" id="coverImageUrl" name="coverImageUrl"> -->
+     <input type="text" class="form-control" id="coverImageUrl" name="coverImageUrl" placeholder="Please Enter Cover Image Url..">
+  </div>
+
+  <button type="submit" class="btn-solid btn-primary">Submit</button>
+</form>
+</div>
+</body>
+<%- include('./partials/scripts') %>
+</html>

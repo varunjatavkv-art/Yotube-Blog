@@ -5,6 +5,8 @@ import { userRouter } from "./routes/User.js";
 import { config } from "dotenv";
 import { dbConnect } from "./db/dbConnection.js";
 import checkForAuthenticationCookie from "./middlewares/authentication.js";
+import { BlogRouter } from "./routes/Blog.js";
+import Blog from "./models/Blog.js";
 config();
 
 const app = express();
@@ -20,13 +22,16 @@ dbConnect(MONGO_URI);
 app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
 
-app.get("/", (req, res) => {
+app.get("/", async (req, res) => {
+  const blogs = await Blog.find({});
   res.render("homepage", {
     user: req.user,
+    blogs: blogs,
   });
 });
 
 app.use("/", userRouter);
+app.use("/", BlogRouter);
 
 app.listen(PORT, () => {
   console.log(`server is up and running on port: ${PORT}`);
