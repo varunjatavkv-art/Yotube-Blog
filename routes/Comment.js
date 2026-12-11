@@ -1,31 +1,7 @@
 import { Router } from "express";
-import Comment from "../models/Comments.js";
+import { addComment } from "../controllers/Comments.js";
 const router = Router();
 
-router.post("/api/blog/comment/post/:blogId", async (req, res) => {
-  const { content } = req.body;
-  try {
-    const comment = await Comment({
-      content,
-      blogId: req.params.blogId,
-      createdBy: req.user._id,
-    });
+router.post("/api/blog/comment/post/:blogId", addComment);
 
-    comment.save();
-    res.redirect("/blog/" + req.params.blogId);
-  } catch (error) {
-    console.log(error);
-
-    res.status(500).json({ message: "Internal Server Error" });
-  }
-});
-
-// router.get("api/comment/post:blogId", async (req, res) => {
-//   try {
-//     const comments = await Comment.find({ blogId, createdBy: req.user._id });
-//     res.render("singleBlog", { comments });
-//   } catch (error) {
-//     res.status(500).json({ message: "Internal Server Error" });
-//   }
-// });
 export { router as CommentRouter };
