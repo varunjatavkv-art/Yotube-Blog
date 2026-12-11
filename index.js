@@ -8,6 +8,7 @@ import checkForAuthenticationCookie from "./middlewares/authentication.js";
 import { BlogRouter } from "./routes/Blog.js";
 import Blog from "./models/Blog.js";
 import { CommentRouter } from "./routes/Comment.js";
+import { HomePageRouter } from "./routes/HomePage.js";
 config();
 
 const app = express();
@@ -24,14 +25,7 @@ dbConnect(MONGO_URI);
 app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
 
-app.get("/", async (req, res) => {
-  const blogs = await Blog.find({});
-  res.render("homepage", {
-    user: req.user,
-    blogs: blogs,
-  });
-});
-
+app.use("/", HomePageRouter);
 app.use("/", userRouter);
 app.use("/", BlogRouter);
 app.use("/", CommentRouter);
