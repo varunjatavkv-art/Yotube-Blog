@@ -1,6 +1,7 @@
 import { Router } from "express";
 import Blog from "../models/Blog.js";
 import { upload } from "../middlewares/upload_blogs.js";
+import Comment from "../models/Comments.js";
 
 const router = Router();
 
@@ -15,9 +16,15 @@ router.get("/blog/:id", async (req, res) => {
     const singleBlog = await Blog.findOne({ _id: req.params.id }).populate(
       "createdBy",
     );
+
+    const comments = await Comment.find({
+      blogId: req.params.id,
+      createdBy: req.user._id,
+    }).populate("createdBy");
     res.render("singleBlog", {
       user: req.user,
       singleBlog: singleBlog,
+      comments: comments,
     });
   } catch (error) {
     console.log(error);

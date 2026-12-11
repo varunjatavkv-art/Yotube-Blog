@@ -7,6 +7,7 @@ import { dbConnect } from "./db/dbConnection.js";
 import checkForAuthenticationCookie from "./middlewares/authentication.js";
 import { BlogRouter } from "./routes/Blog.js";
 import Blog from "./models/Blog.js";
+import { CommentRouter } from "./routes/Comment.js";
 config();
 
 const app = express();
@@ -33,6 +34,7 @@ app.get("/", async (req, res) => {
 
 app.use("/", userRouter);
 app.use("/", BlogRouter);
+app.use("/", CommentRouter);
 
 app.listen(PORT, () => {
   console.log(`server is up and running on port: ${PORT}`);

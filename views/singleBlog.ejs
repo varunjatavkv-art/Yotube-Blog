@@ -21,6 +21,12 @@
       object-fit: cover;
       border-radius: 50%;
     }
+    .comment-avatar {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
   </style>
 </head>
 <body>
@@ -31,7 +37,7 @@
       <div class="col-lg-8">
         <a href="/" class="btn btn-outline-secondary btn-sm mb-3">&larr; Back to Home</a>
 
-        <article class="card shadow-sm border-0">
+        <article class="card shadow-sm border-0 mb-4">
           <div class="card-body p-4 p-md-5">
             <h1 class="card-title fw-bold mb-3"><%= singleBlog.title %></h1>
 
@@ -62,6 +68,65 @@
             <div class="card-text blog-body text-body"><%= singleBlog.body %></div>
           </div>
         </article>
+
+        <!-- Comments Section -->
+        <section class="card shadow-sm border-0">
+          <div class="card-body p-4 p-md-5">
+            <h4 class="fw-bold mb-4">
+              Comments (<%= locals.comments ? comments.length : 0 %>)
+            </h4>
+
+            <!-- Add Comment Form (shown only when logged in) -->
+            <% if (locals.user) { %>
+              <form action="/api/blog/comment/post/<%= singleBlog._id %>" method="POST" class="mb-4">
+                <div class="mb-3">
+                  <textarea
+                    name="content"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Write your comment..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm px-4">Post Comment</button>
+              </form>
+            <% } else { %>
+              <div class="alert alert-light border mb-4">
+                Please <a href="/api/user/signin" class="alert-link">sign in</a> to leave a comment.
+              </div>
+            <% } %>
+
+            <!-- Comments List -->
+            <% if (locals.comments && comments.length > 0) { %>
+              <div class="d-flex flex-column gap-3">
+                <% comments.forEach(comment => { %>
+                  <div class="d-flex align-items-start p-3 bg-light rounded">
+                    <img
+                      src="<%= (comment.createdBy && comment.createdBy.profileImageUrl) || '/images/default.png' %>"
+                      alt="<%= (comment.createdBy && comment.createdBy.fullName) || 'User' %>"
+                      class="comment-avatar me-3"
+                    >
+                    <div class="w-100">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-semibold">
+                          <%= (comment.createdBy && comment.createdBy.fullName) || 'Anonymous' %>
+                        </span>
+                        <% if (comment.createdAt) { %>
+                          <small class="text-muted">
+                            <%= new Date(comment.createdAt).toDateString() %>
+                          </small>
+                        <% } %>
+                      </div>
+                      <p class="mb-0" style="white-space: pre-line;"><%= comment.content %></p>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+            <% } else { %>
+              <p class="text-muted mb-0">No comments yet. Be the first to share your thoughts!</p>
+            <% } %>
+          </div>
+        </section>
       </div>
     </div>
   </div>
