@@ -20,4 +20,16 @@ function validateToken(token) {
   return payload;
 }
 
-export { createTokenForUser, validateToken };
+function authorizeUserRole(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.redirect("/signin");
+    }
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.redirect("/");
+    }
+    return next();
+  };
+}
+
+export { createTokenForUser, validateToken, authorizeUserRole };
