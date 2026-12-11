@@ -15,7 +15,6 @@ export const getSingleBlog = async (req, res) => {
 
     const comments = await Comment.find({
       blogId: req.params.id,
-      createdBy: req.user._id,
     }).populate("createdBy");
     res.render("singleBlog", {
       user: req.user,

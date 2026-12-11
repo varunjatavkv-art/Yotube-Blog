@@ -8,8 +8,10 @@ export const HomePage = async (req, res) => {
 
   const filter = search
     ? {
-        title: { $regex: search, $options: "i" },
-        body: { $regex: search, $options: "i" },
+        $or: [
+          { title: { $regex: search, $options: "i" } },
+          { body: { $regex: search, $options: "i" } },
+        ],
       }
     : {};
 
