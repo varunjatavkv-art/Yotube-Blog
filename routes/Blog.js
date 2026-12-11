@@ -1,29 +1,48 @@
 import { Router } from "express";
 import Blog from "../models/Blog.js";
+import { upload } from "../middlewares/upload_blogs.js";
 
 const router = Router();
 
-router.get("/blog", async (req, res) => {
-  res.render("blog", {
+router.get("/add-blog", async (req, res) => {
+  res.render("addBlog", {
     user: req.user,
   });
 });
-router.post("/api/blog/post", async (req, res) => {
-  const { title, body, coverImageUrl } = req.body;
 
-  const user_id = req.user._id;
+router.get("/blog/:id", async (req, res) => {
   try {
-    const blog = await Blog({
-      title,
-      body,
-      coverImageUrl,
-      user_id,
+    const singleBlog = await Blog.findOne({ _id: req.params.id });
+
+    res.render("singleBlog", {
+      user: req.user,
+      singleBlog: singleBlog,
     });
-    blog.save();
-    return res.redirect("/");
   } catch (error) {
     return res.status(500).json({ message: "Internal server error" });
   }
 });
+router.post(
+  "/api/blog/post",
+  upload.single("coverImageUrl"),
+  async (req, res) => {
+    const { title, body } = req.body;
+
+    const user_id = req.user._id;
+    const { filename } = req.file;
+    try {
+      const blog = await Blog({
+        title,
+        body,
+        coverImageUrl: `/uploads/${filename}`,
+        user_id,
+      });
+      blog.save();
+      return res.redirect("/");
+    } catch (error) {
+      return res.status(500).json({ message: "Internal server error" });
+    }
+  },
+);
 
 export { router as BlogRouter };

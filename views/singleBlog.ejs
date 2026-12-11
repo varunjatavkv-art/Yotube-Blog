@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head') %>
+  <title><%= singleBlog.title %> - Blogify</title>
+  <style>
+    .blog-cover {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 0.5rem;
+    }
+    .blog-body {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      white-space: pre-line; /* Preserves line breaks/paragraphs from the blog body */
+    }
+  </style>
+</head>
+<body>
+  <%- include('./partials/navbar') %>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <a href="/" class="btn btn-outline-secondary btn-sm mb-3">&larr; Back to Home</a>
+
+        <article class="card shadow-sm border-0">
+          <div class="card-body p-4 p-md-5">
+            <h1 class="card-title fw-bold mb-4"><%= singleBlog.title %></h1>
+
+            <% if (singleBlog.coverImageUrl) { %>
+              <img
+                src="<%= singleBlog.coverImageUrl %>"
+                alt="<%= singleBlog.title %>"
+                class="blog-cover mb-4"
+              >
+            <% } %>
+
+            <div class="card-text blog-body text-body">
+              <%= singleBlog.body %>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <%- include('./partials/scripts') %>
+</body>
+</html>
