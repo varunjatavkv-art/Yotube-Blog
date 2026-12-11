@@ -12,13 +12,16 @@ router.get("/add-blog", async (req, res) => {
 
 router.get("/blog/:id", async (req, res) => {
   try {
-    const singleBlog = await Blog.findOne({ _id: req.params.id });
-
+    const singleBlog = await Blog.findOne({ _id: req.params.id }).populate(
+      "createdBy",
+    );
     res.render("singleBlog", {
       user: req.user,
       singleBlog: singleBlog,
     });
   } catch (error) {
+    console.log(error);
+
     return res.status(500).json({ message: "Internal server error" });
   }
 });
@@ -35,7 +38,7 @@ router.post(
         title,
         body,
         coverImageUrl: `/uploads/${filename}`,
-        user_id,
+        createdBy: user_id,
       });
       blog.save();
       return res.redirect("/");

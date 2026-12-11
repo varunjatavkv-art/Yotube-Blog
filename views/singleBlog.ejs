@@ -13,7 +13,13 @@
     .blog-body {
       font-size: 1.05rem;
       line-height: 1.75;
-      white-space: pre-line; /* Preserves line breaks/paragraphs from the blog body */
+      white-space: pre-line;
+    }
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
     }
   </style>
 </head>
@@ -27,7 +33,23 @@
 
         <article class="card shadow-sm border-0">
           <div class="card-body p-4 p-md-5">
-            <h1 class="card-title fw-bold mb-4"><%= singleBlog.title %></h1>
+            <h1 class="card-title fw-bold mb-3"><%= singleBlog.title %></h1>
+
+            <% if (singleBlog.createdBy) { %>
+              <div class="d-flex align-items-center mb-4">
+                <img
+                  src="<%= singleBlog.createdBy.profileImageUrl || '/images/default.png' %>"
+                  alt="<%= singleBlog.createdBy.fullName || 'Author' %>"
+                  class="author-avatar me-3"
+                >
+                <div>
+                  <div class="fw-semibold"><%= singleBlog.createdBy.fullName %></div>
+                  <% if (singleBlog.createdAt) { %>
+                    <small class="text-muted"><%= new Date(singleBlog.createdAt).toDateString() %></small>
+                  <% } %>
+                </div>
+              </div>
+            <% } %>
 
             <% if (singleBlog.coverImageUrl) { %>
               <img
@@ -37,9 +59,7 @@
               >
             <% } %>
 
-            <div class="card-text blog-body text-body">
-              <%= singleBlog.body %>
-            </div>
+            <div class="card-text blog-body text-body"><%= singleBlog.body %></div>
           </div>
         </article>
       </div>
