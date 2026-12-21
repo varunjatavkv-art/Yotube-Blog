@@ -10,7 +10,9 @@ function checkForAuthenticationCookie(cookieName) {
     try {
       const userPayload = validateToken(tokenCookieValue);
       req.user = userPayload;
-    } catch (error) {}
+    } catch (error) {
+      // Invalid/expired token: user should be cosidered as guest
+    }
     return next();
   };
 }
