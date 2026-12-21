@@ -6,7 +6,6 @@ import { config } from "dotenv";
 import { dbConnect } from "./db/dbConnection.js";
 import checkForAuthenticationCookie from "./middlewares/authentication.js";
 import { BlogRouter } from "./routes/Blog.js";
-import Blog from "./models/Blog.js";
 import { CommentRouter } from "./routes/Comment.js";
 import { HomePageRouter } from "./routes/HomePage.js";
 config();
